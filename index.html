@@ -145,7 +145,7 @@ a.channel:hover{background:var(--panel2)}
 .note{color:var(--dim);font-size:13.5px;margin:0}
 .toast{display:none;background:#0e2416;border:1px solid var(--green);color:#c9f5d8;padding:16px 18px;font-size:15px;white-space:pre-wrap}
 .toast.show{display:block}
-footer{background:#0b0c0e;border-top:1px solid var(--line);padding:40px 0 0}
+footer{background:#0b0c0e;border-top:1px solid var(--line);padding:40px 0 88px}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;padding-bottom:30px}
 footer h4{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin:0 0 12px}
 footer a{display:block;padding:5px 0;color:var(--mut);font-size:15px}footer a:hover{color:#fff}
@@ -159,6 +159,35 @@ footer p{color:var(--mut);font-size:15px;max-width:340px}
 .result{display:block;padding:20px 4px;border-bottom:1px solid var(--line)}
 .result b{font-size:19px}.result span{display:block;color:var(--mut);font-size:14.5px;margin-top:4px}
 .result:hover b{color:var(--green2)}
+
+.wa-float{position:fixed;right:20px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.15);transition:background .2s,transform .2s}
+.wa-float svg{width:33px;height:33px;fill:currentColor;flex:none}
+.wa-float:hover{background:#1ebe5b;transform:translateY(-2px)}
+.wa-float:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wa-float:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(37,211,102,.55);animation:wa-pulse 2.4s ease-out infinite;pointer-events:none}
+@keyframes wa-pulse{0%{transform:scale(1);opacity:.7}70%{transform:scale(1.38);opacity:0}100%{transform:scale(1.38);opacity:0}}
+.wa-float:before{content:"Conversar no WhatsApp";position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%);background:#0b0c0e;color:#fff;border:1px solid var(--line);padding:8px 14px;font-size:14px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+.wa-float:hover:before,.wa-float:focus-visible:before{opacity:1}
+.wa-primary{display:flex;align-items:center;gap:18px;background:#25d366;color:#06351d;padding:18px 22px;margin:0 0 22px;transition:background .2s,transform .2s}
+.wa-primary:hover{background:#1ebe5b;transform:translateY(-1px)}
+.wa-primary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wa-primary>svg{width:42px;height:42px;fill:#fff;flex:none}
+.wa-primary-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.wa-primary-txt small{font-size:12px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#0a4d2a}
+.wa-primary-txt b{font-size:clamp(21px,2.6vw,27px);line-height:1.15}
+.wa-primary-txt span{font-size:15px;color:#0a4d2a}
+.wa-primary .arrow{margin-left:auto;font-size:26px;font-weight:700;flex:none}
+.channel.wa{background:linear-gradient(90deg,rgba(37,211,102,.16),var(--bg2) 68%)}
+.channel-main{display:flex;align-items:center;gap:14px;min-width:0}
+.channel-main svg{width:29px;height:29px;fill:#25d366;flex:none}
+@media(max-width:640px){
+ .wa-float{width:56px;height:56px;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .wa-float svg{width:31px;height:31px}
+ .wa-float:before{display:none}
+ .wa-primary{gap:14px;padding:16px 18px}
+ .wa-primary>svg{width:36px;height:36px}
+ .wa-primary .arrow{display:none}
+}
 
 .proofbar{background:#0b0c0e;border-bottom:1px solid var(--line)}
 .proofbar .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
@@ -237,10 +266,11 @@ footer p{color:var(--mut);font-size:15px;max-width:340px}
  .hero-nav{padding:4px 8px}.hero-nav button{width:34px;height:34px}
  .foot-grid{grid-template-columns:1fr}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-media img{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-media img{transition:none}.wa-float,.wa-primary{transition:none}.wa-float:after{animation:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="icon-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></defs></svg>
 <div class="topbar"><div class="wrap">
   <a href="#contato">Contate-nos</a>
   <a href="https://www.instagram.com/infrajsb/" target="_blank" rel="noopener">Instagram</a>
@@ -539,7 +569,12 @@ footer p{color:var(--mut);font-size:15px;max-width:340px}
 
   <section id="contato"><div class="wrap">
     <div class="sec-head"><h2>Vamos conversar sobre<br>a sua <b>infraestrutura</b>?</h2>
-      <p>Conte o que está acontecendo no seu ambiente. A mensagem é montada aqui e você envia pelo canal que preferir.</p></div>
+      <p>O contato com a InfraJSB é pelo WhatsApp: toque no botão verde e fale direto com a gente. Se preferir, monte a mensagem no formulário abaixo — ela abre pronta no WhatsApp.</p></div>
+    <a class="wa-primary" href="https://wa.me/5521987970158" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp com a InfraJSB, +55 21 98797-0158">
+      <svg aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+      <span class="wa-primary-txt"><small>Meio de contato principal</small><b>Conversar no WhatsApp</b><span>+55 21 98797-0158 · fale direto com a InfraJSB</span></span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
     <div class="contact">
       <form id="contactForm">
         <label>Seu nome<input name="nome" required autocomplete="name" placeholder="Como podemos te chamar?"></label>
@@ -551,12 +586,13 @@ footer p{color:var(--mut);font-size:15px;max-width:340px}
             <option>Nuvem e migração</option><option>Plano Essencial</option><option>Plano Profissional</option><option>Plano Sob medida</option><option>EscudoNet</option><option>Ferramenta: Calculadora de Orçamento de TI</option><option>Ferramenta: Painel de Monitoramento</option><option>Ferramenta: Verificador de Segurança</option><option>Outro assunto</option>
           </select></label>
         <label>Mensagem<textarea name="mensagem" required placeholder="Descreva o problema ou o projeto: quantos computadores, o que está parando, o que você quer melhorar…"></textarea></label>
-        <button class="btn green" type="submit">Montar mensagem e copiar <span>→</span></button>
+        <button class="btn green" type="submit">Enviar pelo WhatsApp <span>→</span></button>
         <div class="toast" id="toast" role="status"></div>
-        <p class="note">Ao enviar, o texto é copiado para você colar no Instagram ou no LinkedIn da InfraJSB.</p>
+        <p class="note">Ao enviar, a conversa abre no WhatsApp da InfraJSB com a mensagem já preenchida — é só apertar enviar por lá.</p>
       </form>
       <div>
         <div class="channels">
+          <a class="channel wa" href="https://wa.me/5521987970158" target="_blank" rel="noopener"><span class="channel-main"><svg aria-hidden="true"><use href="#icon-whatsapp"></use></svg><span><small>WhatsApp · contato principal</small><b>+55 21 98797-0158</b></span></span><span class="arrow">→</span></a>
           <a class="channel" href="https://www.instagram.com/infrajsb/" target="_blank" rel="noopener"><span><small>Instagram</small><b>@infrajsb</b></span><span class="arrow">→</span></a>
           <a class="channel" href="https://www.linkedin.com/in/sergiobonfim10" target="_blank" rel="noopener"><span><small>LinkedIn</small><b>Sérgio Bonfim</b></span><span class="arrow">→</span></a>
           <a class="channel" href="https://infrajsb.pages.dev/" target="_blank" rel="noopener"><span><small>Site</small><b>infrajsb.pages.dev</b></span><span class="arrow">→</span></a>
@@ -586,6 +622,8 @@ footer p{color:var(--mut);font-size:15px;max-width:340px}
   </div>
   <div class="foot-bottom"><span>© 2026 InfraJSB — Serviços de Tecnologia</span><span><a href="https://infrajsb.pages.dev/" target="_blank" rel="noopener" style="display:inline;padding:0">infrajsb.pages.dev</a> · Brasil | PT · Niterói/RJ</span></div>
 </div></footer>
+
+<a class="wa-float" href="https://wa.me/5521987970158" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp com a InfraJSB"><svg aria-hidden="true"><use href="#icon-whatsapp"></use></svg></a>
 
 <div class="overlay" id="searchOverlay" role="dialog" aria-label="Buscar no site">
   <button class="close" id="closeSearch" aria-label="Fechar busca">×</button>
@@ -630,7 +668,7 @@ var index=[
  ['Ferramentas gratuitas','Calculadora de orçamento, painel de monitoramento e verificador de segurança','#ferramentas'],
  ['EscudoNet','O portal bloqueador de anúncios da InfraJSB','#escudonet'],
  ['Sobre a InfraJSB','Especialistas com anos de experiência, Niterói/RJ, Rio e remoto','#sobre'],
- ['Contato','Instagram @infrajsb e LinkedIn','#contato']
+ ['Contato','WhatsApp +55 21 98797-0158, Instagram @infrajsb e LinkedIn','#contato']
 ];
 var overlay=document.getElementById('searchOverlay'),sInput=document.getElementById('searchInput'),sRes=document.getElementById('searchResults');
 function closeSearchFn(){overlay.classList.remove('open');}
@@ -647,10 +685,11 @@ document.querySelectorAll('[data-subject]').forEach(function(a){a.addEventListen
 document.getElementById('contactForm').addEventListener('submit',function(e){
  e.preventDefault();var f=new FormData(e.target);
  var msg='Olá, InfraJSB! Sou '+f.get('nome')+(f.get('empresa')?' ('+f.get('empresa')+')':'')+'.\nAssunto: '+f.get('assunto')+'\n'+f.get('mensagem');
+ var url='https://wa.me/5521987970158?text='+encodeURIComponent(msg);
  var toast=document.getElementById('toast');
- function done(){toast.textContent='Mensagem copiada! Agora cole no Instagram @infrajsb ou no LinkedIn — os links estão ao lado.';toast.classList.add('show');}
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(done,function(){toast.textContent=msg;toast.classList.add('show');});}
- else{toast.textContent=msg;toast.classList.add('show');}
+ toast.innerHTML='Abrindo o WhatsApp com a sua mensagem já preenchida. Se não abrir, <a href="'+url+'" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700">toque aqui para conversar</a>.';
+ toast.classList.add('show');
+ window.open(url,'_blank','noopener');
 });
 </script>
 </body>
