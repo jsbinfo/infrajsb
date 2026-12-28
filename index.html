@@ -168,15 +168,6 @@ footer p{color:var(--mut);font-size:15px;max-width:340px}
 @keyframes wa-pulse{0%{transform:scale(1);opacity:.7}70%{transform:scale(1.38);opacity:0}100%{transform:scale(1.38);opacity:0}}
 .wa-float:before{content:"Conversar no WhatsApp";position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%);background:#0b0c0e;color:#fff;border:1px solid var(--line);padding:8px 14px;font-size:14px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
 .wa-float:hover:before,.wa-float:focus-visible:before{opacity:1}
-.wa-primary{display:flex;align-items:center;gap:18px;background:#25d366;color:#06351d;padding:18px 22px;margin:0 0 22px;transition:background .2s,transform .2s}
-.wa-primary:hover{background:#1ebe5b;transform:translateY(-1px)}
-.wa-primary:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.wa-primary>svg{width:42px;height:42px;fill:#fff;flex:none}
-.wa-primary-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
-.wa-primary-txt small{font-size:12px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#0a4d2a}
-.wa-primary-txt b{font-size:clamp(21px,2.6vw,27px);line-height:1.15}
-.wa-primary-txt span{font-size:15px;color:#0a4d2a}
-.wa-primary .arrow{margin-left:auto;font-size:26px;font-weight:700;flex:none}
 .channel.wa{background:linear-gradient(90deg,rgba(37,211,102,.16),var(--bg2) 68%)}
 .channel-main{display:flex;align-items:center;gap:14px;min-width:0}
 .channel-main svg{width:29px;height:29px;fill:#25d366;flex:none}
@@ -184,9 +175,6 @@ footer p{color:var(--mut);font-size:15px;max-width:340px}
  .wa-float{width:56px;height:56px;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
  .wa-float svg{width:31px;height:31px}
  .wa-float:before{display:none}
- .wa-primary{gap:14px;padding:16px 18px}
- .wa-primary>svg{width:36px;height:36px}
- .wa-primary .arrow{display:none}
 }
 
 .proofbar{background:#0b0c0e;border-bottom:1px solid var(--line)}
@@ -238,6 +226,28 @@ footer p{color:var(--mut);font-size:15px;max-width:340px}
 .cta-band h2{max-width:640px}
 .cta-band p{color:var(--mut);margin:10px 0 0;font-size:16px;max-width:600px}
 .cta-actions{display:flex;gap:10px;flex-wrap:wrap}
+.tech{background:#0b0c0e;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+.tech .sec-head{margin-bottom:20px}
+.tech-controls{display:flex;gap:8px;align-items:center;flex:none}
+.tech-controls button{width:46px;height:46px;background:var(--panel);border:1px solid var(--line);color:#fff;font-size:20px;line-height:1}
+.tech-controls button:hover{border-color:var(--green);color:var(--green2)}
+.tech-controls button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.tech-viewport{position:relative;overflow:hidden;cursor:grab;touch-action:pan-y}
+.tech-viewport.dragging{cursor:grabbing}
+.tech-viewport:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+.tech-viewport:before,.tech-viewport:after{content:"";position:absolute;top:0;bottom:0;width:72px;z-index:2;pointer-events:none}
+.tech-viewport:before{left:0;background:linear-gradient(90deg,#0b0c0e,rgba(11,12,14,0))}
+.tech-viewport:after{right:0;background:linear-gradient(270deg,#0b0c0e,rgba(11,12,14,0))}
+.tech-track{display:flex;gap:14px;width:max-content;padding:4px 0 6px;will-change:transform;user-select:none;-webkit-user-select:none}
+.tech-set{display:flex;gap:14px;margin:0;padding:0;list-style:none}
+.tech-card{width:224px;height:104px;flex:none;background:linear-gradient(160deg,var(--panel2),var(--panel) 60%);border:1px solid var(--line);border-top:3px solid var(--green);padding:18px 20px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.tech-card:nth-child(even){border-top-color:var(--red)}
+.tech-name{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;color:#fff}
+.tech-mark{width:34px;height:34px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid var(--green);color:var(--green2);background:rgba(34,197,94,.08);font-size:16px;font-weight:800}
+.tech-card:nth-child(even) .tech-mark{border-color:var(--red);color:var(--red2);background:rgba(227,6,19,.08)}
+.tech-cat{color:var(--dim);font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;padding-left:45px;white-space:nowrap}
+.tech-hint{color:var(--dim);font-size:13.5px;margin:14px 0 0}
+@media(max-width:640px){.tech-card{width:198px;height:96px;padding:16px}.tech-name{font-size:17.5px}.tech-viewport:before,.tech-viewport:after{width:34px}.tech-controls button{width:44px;height:44px}}
 @media(max-width:1020px){.plans,.tools{grid-template-columns:1fr}.flows{grid-template-columns:1fr}.proofbar .wrap{grid-template-columns:1fr 1fr}.proof{padding-left:22px}.proof:nth-child(odd){border-left:0;padding-left:0}.plan.hot{order:-1;margin-top:10px}}
 @media(max-width:640px){.proofbar .wrap{grid-template-columns:1fr 1fr}.proof{padding:16px 14px}.proof .v{font-size:25px}.cta-actions{flex-direction:column;width:100%}.cta-actions .btn{width:100%}.flow{padding:22px 20px}}
 @media(max-width:1020px){
@@ -266,7 +276,7 @@ footer p{color:var(--mut);font-size:15px;max-width:340px}
  .hero-nav{padding:4px 8px}.hero-nav button{width:34px;height:34px}
  .foot-grid{grid-template-columns:1fr}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-media img{transition:none}.wa-float,.wa-primary{transition:none}.wa-float:after{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-media img{transition:none}.wa-float{transition:none}.wa-float:after{animation:none}}
 </style>
 </head>
 <body>
@@ -370,6 +380,54 @@ footer p{color:var(--mut);font-size:15px;max-width:340px}
     </div>
   </div></section>
 
+
+  <section class="tech" id="tecnologias"><div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>Tecnologias com que <b>trabalhamos</b></h2>
+        <p style="color:var(--mut);max-width:620px;margin:12px 0 0;font-size:16.5px">Monitoramento, segurança, virtualização e nuvem com as plataformas que a InfraJSB usa para cuidar do seu ambiente.</p>
+      </div>
+      <div class="tech-controls">
+        <button type="button" id="techPrev" aria-label="Tecnologias anteriores">←</button>
+        <button type="button" id="techNext" aria-label="Próximas tecnologias">→</button>
+      </div>
+    </div>
+    <div class="tech-viewport" id="techViewport" tabindex="0" role="region" aria-label="Carrossel de tecnologias: HP, AWS, Zabbix, Wazuh, Splunk, Grafana, VMware, Hyper-V, Docker, Azure, Google Cloud, Microsoft e Linux. Arraste ou use as setas do teclado para explorar.">
+      <div class="tech-track" id="techTrack">
+        <ul class="tech-set">
+          <li class="tech-card"><span class="tech-name"><span class="tech-mark" aria-hidden="true">HP</span>HP</span><span class="tech-cat">Hardware</span></li>
+          <li class="tech-card"><span class="tech-name"><span class="tech-mark" aria-hidden="true">A</span>AWS</span><span class="tech-cat">Nuvem</span></li>
+          <li class="tech-card"><span class="tech-name"><span class="tech-mark" aria-hidden="true">Z</span>Zabbix</span><span class="tech-cat">Monitoramento</span></li>
+          <li class="tech-card"><span class="tech-name"><span class="tech-mark" aria-hidden="true">W</span>Wazuh</span><span class="tech-cat">Segurança</span></li>
+          <li class="tech-card"><span class="tech-name"><span class="tech-mark" aria-hidden="true">S</span>Splunk</span><span class="tech-cat">Logs e dados</span></li>
+          <li class="tech-card"><span class="tech-name"><span class="tech-mark" aria-hidden="true">G</span>Grafana</span><span class="tech-cat">Painéis</span></li>
+          <li class="tech-card"><span class="tech-name"><span class="tech-mark" aria-hidden="true">V</span>VMware</span><span class="tech-cat">Virtualização</span></li>
+          <li class="tech-card"><span class="tech-name"><span class="tech-mark" aria-hidden="true">H</span>Hyper-V</span><span class="tech-cat">Virtualização</span></li>
+          <li class="tech-card"><span class="tech-name"><span class="tech-mark" aria-hidden="true">D</span>Docker</span><span class="tech-cat">Contêineres</span></li>
+          <li class="tech-card"><span class="tech-name"><span class="tech-mark" aria-hidden="true">A</span>Azure</span><span class="tech-cat">Nuvem</span></li>
+          <li class="tech-card"><span class="tech-name"><span class="tech-mark" aria-hidden="true">G</span>Google Cloud</span><span class="tech-cat">Nuvem</span></li>
+          <li class="tech-card"><span class="tech-name"><span class="tech-mark" aria-hidden="true">M</span>Microsoft</span><span class="tech-cat">Plataforma</span></li>
+          <li class="tech-card"><span class="tech-name"><span class="tech-mark" aria-hidden="true">L</span>Linux</span><span class="tech-cat">Sistema</span></li>
+        </ul>
+        <ul class="tech-set" aria-hidden="true">
+          <li class="tech-card"><span class="tech-name"><span class="tech-mark">HP</span>HP</span><span class="tech-cat">Hardware</span></li>
+          <li class="tech-card"><span class="tech-name"><span class="tech-mark">A</span>AWS</span><span class="tech-cat">Nuvem</span></li>
+          <li class="tech-card"><span class="tech-name"><span class="tech-mark">Z</span>Zabbix</span><span class="tech-cat">Monitoramento</span></li>
+          <li class="tech-card"><span class="tech-name"><span class="tech-mark">W</span>Wazuh</span><span class="tech-cat">Segurança</span></li>
+          <li class="tech-card"><span class="tech-name"><span class="tech-mark">S</span>Splunk</span><span class="tech-cat">Logs e dados</span></li>
+          <li class="tech-card"><span class="tech-name"><span class="tech-mark">G</span>Grafana</span><span class="tech-cat">Painéis</span></li>
+          <li class="tech-card"><span class="tech-name"><span class="tech-mark">V</span>VMware</span><span class="tech-cat">Virtualização</span></li>
+          <li class="tech-card"><span class="tech-name"><span class="tech-mark">H</span>Hyper-V</span><span class="tech-cat">Virtualização</span></li>
+          <li class="tech-card"><span class="tech-name"><span class="tech-mark">D</span>Docker</span><span class="tech-cat">Contêineres</span></li>
+          <li class="tech-card"><span class="tech-name"><span class="tech-mark">A</span>Azure</span><span class="tech-cat">Nuvem</span></li>
+          <li class="tech-card"><span class="tech-name"><span class="tech-mark">G</span>Google Cloud</span><span class="tech-cat">Nuvem</span></li>
+          <li class="tech-card"><span class="tech-name"><span class="tech-mark">M</span>Microsoft</span><span class="tech-cat">Plataforma</span></li>
+          <li class="tech-card"><span class="tech-name"><span class="tech-mark">L</span>Linux</span><span class="tech-cat">Sistema</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="tech-hint">Arraste para explorar — a rolagem continua sozinha.</p>
+  </div></section>
 
   <section class="alt" id="planos"><div class="wrap">
     <div class="sec-head">
@@ -570,11 +628,6 @@ footer p{color:var(--mut);font-size:15px;max-width:340px}
   <section id="contato"><div class="wrap">
     <div class="sec-head"><h2>Vamos conversar sobre<br>a sua <b>infraestrutura</b>?</h2>
       <p>O contato com a InfraJSB é pelo WhatsApp: toque no botão verde e fale direto com a gente. Se preferir, monte a mensagem no formulário abaixo — ela abre pronta no WhatsApp.</p></div>
-    <a class="wa-primary" href="https://wa.me/5521987970158" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp com a InfraJSB, +55 21 98797-0158">
-      <svg aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
-      <span class="wa-primary-txt"><small>Meio de contato principal</small><b>Conversar no WhatsApp</b><span>+55 21 98797-0158 · fale direto com a InfraJSB</span></span>
-      <span class="arrow" aria-hidden="true">→</span>
-    </a>
     <div class="contact">
       <form id="contactForm">
         <label>Seu nome<input name="nome" required autocomplete="name" placeholder="Como podemos te chamar?"></label>
@@ -663,6 +716,7 @@ var index=[
  ['Segurança da informação','Wazuh, controle de acesso, políticas e boas práticas','#seguranca'],
  ['Monitoramento 24×7','Zabbix, Grafana, Splunk e alertas de indisponibilidade','#monitoramento'],
  ['Nuvem e migração','AWS, Azure, Google Cloud, backup e ambientes híbridos','#servicos'],
+ ['Tecnologias com que trabalhamos','HP, AWS, Zabbix, Wazuh, Splunk, Grafana, VMware, Hyper-V, Docker, Azure, Google Cloud, Microsoft e Linux','#tecnologias'],
  ['Planos de atendimento','Essencial, Profissional e Sob medida — valor sob consulta, por escopo','#planos'],
  ['Backup e restauração','Cópia programada, fora do ambiente, verificada e testada','#como-funciona'],
  ['Ferramentas gratuitas','Calculadora de orçamento, painel de monitoramento e verificador de segurança','#ferramentas'],
@@ -691,6 +745,64 @@ document.getElementById('contactForm').addEventListener('submit',function(e){
  toast.classList.add('show');
  window.open(url,'_blank','noopener');
 });
+(function(){
+ var vp=document.getElementById('techViewport'),track=document.getElementById('techTrack');
+ if(!vp||!track)return;
+ var offset=0,half=0,dragging=false,hover=false,focusWithin=false,resumeAt=0,last=null,anim=null,startX=0,startOffset=0;
+ var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function measure(){var set=track.querySelector('.tech-set');half=set?set.offsetWidth+14:track.scrollWidth/2;}
+ function normalize(){if(!half)return;while(offset<=-half)offset+=half;while(offset>0)offset-=half;}
+ function render(){normalize();track.style.transform='translate3d('+offset+'px,0,0)';}
+ function frame(ts){
+  if(last===null)last=ts;
+  var dt=Math.min(ts-last,50);last=ts;
+  if(anim){
+   var p=Math.min((ts-anim.start)/450,1),e=1-Math.pow(1-p,3);
+   offset=anim.from+(anim.to-anim.from)*e;
+   if(p>=1){anim=null;resumeAt=ts+1800;}
+  }else if(!reduced&&!dragging&&!hover&&!focusWithin&&ts>=resumeAt){
+   offset-=dt*0.04;
+  }
+  render();
+  requestAnimationFrame(frame);
+ }
+ measure();
+ window.addEventListener('resize',measure);
+ render();
+ requestAnimationFrame(frame);
+ vp.addEventListener('pointerdown',function(e){
+  dragging=true;anim=null;startX=e.clientX;startOffset=offset;
+  vp.classList.add('dragging');
+  if(vp.setPointerCapture)vp.setPointerCapture(e.pointerId);
+ });
+ vp.addEventListener('pointermove',function(e){
+  if(!dragging)return;
+  offset=startOffset+(e.clientX-startX);
+  render();
+ });
+ function endDrag(){
+  if(!dragging)return;
+  dragging=false;vp.classList.remove('dragging');
+  resumeAt=performance.now()+2500;
+ }
+ vp.addEventListener('pointerup',endDrag);
+ vp.addEventListener('pointercancel',endDrag);
+ vp.addEventListener('mouseenter',function(){hover=true;});
+ vp.addEventListener('mouseleave',function(){hover=false;});
+ vp.addEventListener('focusin',function(){focusWithin=true;});
+ vp.addEventListener('focusout',function(){focusWithin=false;});
+ function shift(dir){
+  var card=track.querySelector('.tech-card');
+  var step=(card?card.offsetWidth:216)+14;
+  anim={from:offset,to:offset+dir*step,start:performance.now()};
+ }
+ document.getElementById('techPrev').addEventListener('click',function(){shift(1);});
+ document.getElementById('techNext').addEventListener('click',function(){shift(-1);});
+ vp.addEventListener('keydown',function(e){
+  if(e.key==='ArrowLeft'){e.preventDefault();shift(1);}
+  if(e.key==='ArrowRight'){e.preventDefault();shift(-1);}
+ });
+})();
 </script>
 </body>
 </html>
